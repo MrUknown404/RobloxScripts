@@ -1,0 +1,36 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local function getTouchParts()
+	local parts = {}
+
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		if obj:IsA("BasePart") and obj.Name == "Touch" then
+			table.insert(parts, obj)
+		end
+	end
+
+	return parts
+end
+
+while true do
+	task.wait(1)
+
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+
+	if root then
+		for _, part in ipairs(getTouchParts()) do
+			if part and part.Parent then
+				local originalCFrame = part.CFrame
+
+				part.CFrame = root.CFrame
+				task.wait(0.1)
+
+				if part and part.Parent then
+					part.CFrame = originalCFrame
+				end
+			end
+		end
+	end
+end
